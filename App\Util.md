@@ -36,9 +36,11 @@
 Проверяет статус серверов указанных в конфигурации `block > serverInfo > parse`
 
 ### redirect
-`redirect(string $page = '/'): void`
+`redirect(int $time = 0, string $page = '/'): void`
 
-Переадресация на страницу указанную в `$page`
+Переадресация на страницу указанную в `$page`.
+
+При указании `$time` больше 0 срабатывает перенаправление на страницу через `$time` секунд.
 
 ### binaryToImageGuildLogo
 `binaryToImageGuildLogo(string $binary, int $size = 40): string`
