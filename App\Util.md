@@ -36,7 +36,7 @@
 Проверяет статус серверов указанных в конфигурации `block > serverInfo > parse`
 
 ### redirect
-`redirect(int $time = 0, string $page = '/'): void`
+`redirect(string $page = '/', int $time = 0): void`
 
 Переадресация на страницу указанную в `$page`.
 
