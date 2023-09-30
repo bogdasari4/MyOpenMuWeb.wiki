@@ -6,11 +6,11 @@
 Возвращает преобразованную строку.
 
 ### config
-`config(string|null $key = null, bool|null $associative = true): mixed`
+`config(string $file = 'core', bool $associative = true): array|object`
 
 Читает файл конфигурации в строку и преобразует в массив данных.
 
-Укажите первый ключ `$key`, чтобы получить нужное направление данных (core, head, body, openmu)
+Укажите `$file`, чтобы открыть нужный файл конфигурации (cdb, core, head, body, openmu)
 
 Если `$associative` установлен `true`, объекты JSON будут возвращены как ассоциативные массивы `(array)`; если `false`, объекты JSON будут возвращены как объекты `(object)`.
 
