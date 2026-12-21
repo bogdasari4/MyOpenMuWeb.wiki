@@ -1,5 +1,14 @@
 # История изменений
 
+## 2026-12-21 — Документация и лицензия
+
+Коммит: [319c99c](https://github.com/bogdasari4/MyOpenMuWeb/commit/319c99c9ffe50235a968680510b995642d5b15a4).
+
+- Обновлены английский и русский README, добавлены ссылки на Wiki, CHANGELOG, CONTRIBUTING и SECURITY.
+- Composer metadata и заголовки 146 PHP, 33 Twig и 2 CSS приведены к существующей GNU GPL v3 (GPL-3.0-only). Сам текст LICENSE и composer.lock не изменены.
+- Новые документы исключены из прямого HTTP-доступа по правилам Apache.
+- PHP 8.2 lint: 146/146 PASS; дерево GitHub совпадает с локальным снимком (228 файлов). Полная проверка OpenMU ещё не выполнена.
+
 ## 2026-12-21 — CORE-R1
 
 Публичный checkpoint: [c5cb843](https://github.com/bogdasari4/MyOpenMuWeb/commit/c5cb843510490a3e52224aab62ff289d24bc50d3), предыдущий [efe97a0](https://github.com/bogdasari4/MyOpenMuWeb/commit/efe97a05b1ff494340779c5c6e83685e57af2893) от 21.04.2025. Это синхронизация уже разработанной локальной версии; не отдельная семантическая версия CMS.
@@ -23,7 +32,7 @@
 
 - Web CSRF, rate limit, сессии, защита закрытых каталогов, случайный admin path, SHA-256-хеш токена; исключение секретов и runtime из Git.
 - PHP 8.2+. Composer-зависимости не поставляются в Git: выполняется `composer install`. Устаревший cdb/legacy API и старый формат расширений не поддерживаются; действующий сайт следует обновлять через отдельную тестовую установку.
-- Лицензионное расхождение `LICENSE` (GPL-3.0) и Composer metadata (MIT) остаётся нерешённым.
+- Лицензионное расхождение `LICENSE` (GPL v3) и Composer metadata (MIT) зафиксировано на момент CORE-R1 и устранено следующим коммитом (см. выше).
 
 ### Проверки
 
