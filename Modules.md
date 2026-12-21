@@ -133,7 +133,7 @@ final class Create implements ModuleMigrationInterface
 - `dependencies` — обязательные версии; `optionalDependencies` — интеграция при наличии совместимого включённого поставщика. Поддерживаются `*`, точная версия, `^`, `~`, сравнения и их AND через пробел (например `>=1.0.0 <2.0.0`).
 - `activate`/`deactivate` получают `ModuleLifecycleContext`, содержащий `database()`, `table()`, `dataPath()`, `cache()`, `paths()`, `config()`. `dataPath()` предназначен для собственных данных модуля.
 
-Другой готовый пример из проекта: [WalletModule.php](https://github.com/bogdasari4/MyOpenMuWeb/blob/main/App/ModulePackages/myopenmuweb.wallet/Src/WalletModule.php). См. [Hooks](#точки-расширения) и [Templates](Templates).
+Другой готовый пример из проекта: [WalletModule.php](https://github.com/bogdasari4/MyOpenMuWeb/blob/main/App/ModulePackages/myopenmuweb.wallet/Src/WalletModule.php). См. [Точки расширения](#точки-расширения) и [Templates](Templates).
 
 ## Точки расширения
 
@@ -233,7 +233,7 @@ Get-FileHash ../example.zip -Algorithm SHA256
 
 ### Проверки и ограничения
 
-PHP 8.2 lint: 12/12; ModulePackageValidator(3): оба ZIP PASS. В изолированной копии реального ядра проверены runtime boot обоих пакетов, меню, маршруты, API, блок, настройки, ресурсы, задача, 5 событий, возможность получить опциональный сервис и отсутствие Wallet, компиляция 4 Twig-шаблонов и снятие регистраций. Живые SQL-миграции, HTTP CRUD и реальный OpenMU не исполнялись. Пример учебный, не бизнес-модуль для production; верхнее меню и размещение стороннего блока в общей теме требуют адаптации темы (см. [UI](#шаблоны-блоки-ресурсы-и-переводы)).
+PHP 8.2 lint: 12/12; ModulePackageValidator(3): оба ZIP PASS. В изолированной копии реального ядра проверены runtime boot обоих пакетов, меню, маршруты, API, блок, настройки, ресурсы, задача, 5 событий, возможность получить опциональный сервис и отсутствие Wallet, компиляция 4 Twig-шаблонов и снятие регистраций. Живые SQL-миграции, HTTP CRUD и реальный OpenMU не исполнялись. Пример учебный, не бизнес-модуль для production; верхнее меню и размещение стороннего блока в общей теме требуют адаптации темы (см. [Шаблоны, блоки, ресурсы и переводы](#шаблоны-блоки-ресурсы-и-переводы)).
 
 ## Манифест и жизненный цикл
 
@@ -349,7 +349,7 @@ MenuItem(id, link, position, requiresLogin=false, label=null). position — по
 | account.character | new MenuItem(self::ID . '.character', '/account/example-character', 90, true, $label) |
 | admin.extensions | new MenuItem(self::ID, 'example', 90, false, $label) |
 
-Admin link относительно приватного adminPath. Header в примере закомментирован до добавления fallback метки темы ([UI](#шаблоны-блоки-ресурсы-и-переводы)). Остальные четыре регистрации включены. Маршрут регистрируется отдельно.
+Admin link относительно приватного adminPath. Header в примере закомментирован до добавления fallback метки темы ([Шаблоны, блоки, ресурсы и переводы](#шаблоны-блоки-ресурсы-и-переводы)). Остальные четыре регистрации включены. Маршрут регистрируется отдельно.
 
 ### api(ApiRoute $route): void
 
@@ -378,7 +378,7 @@ $context->database()->execute("CREATE TABLE {$table} (\"Id\" text PRIMARY KEY, \
 
 | Сигнатура | Результат |
 | --- | --- |
-| fetchOne(string $sql, array $params = []): array|false | Первая строка или false |
+| fetchOne(string $sql, array $params = []): array\|false | Первая строка или false |
 | fetchAll(string $sql, array $params = []): array | Все строки |
 | execute(string $sql, array $params = []): int | Число затронутых строк |
 | transaction(callable $operation): mixed | Результат callback; исключение вызывает rollback |
@@ -428,7 +428,7 @@ $count = $app->cache->create($config)->get(fn(array $cfg): int => $service->coun
 | --- | --- |
 | id(): string | ID модуля |
 | table(string $suffix): string | Квалифицированное имя собственной таблицы |
-| extensions(): ModuleExtensions | 11 регистраций ([Hooks](#точки-расширения)) |
+| extensions(): ModuleExtensions | 11 регистраций ([Точки расширения](#точки-расширения)) |
 | config(): ConfigRepository | Системные конфиги |
 | adminPath(string $suffix = ''): string | Приватный путь админки |
 | optionalService(string $moduleId, string $name, string $contract): ?object | Совместимый доступный опциональный сервис или null |
@@ -451,9 +451,9 @@ $count = $app->cache->create($config)->get(fn(array $cfg): int => $service->coun
 | Сервис | Метод | Результат |
 | --- | --- | --- |
 | Auth | register(loginName, password, email): bool | Регистрация |
-| Auth | authenticate(loginName, password): array|false | Авторизация; пароль не логировать |
+| Auth | authenticate(loginName, password): array\|false | Авторизация; пароль не логировать |
 | Account | characters(accountId): array | Персонажи аккаунта |
-| Account | selectCharacter(accountId, name): array|false | Принадлежащий аккаунту персонаж |
+| Account | selectCharacter(accountId, name): array\|false | Принадлежащий аккаунту персонаж |
 | Account | changePassword(accountId, currentPassword, newPassword): bool | Смена пароля |
 | Character | reset(accountId, characterId, array resetConfig, bool execute=false): array | Проверка/выполнение reset |
 | Character | addStats(accountId, characterId, array addStatsConfig, mixed data=null): array | Проверка/распределение очков |
@@ -503,7 +503,7 @@ if ($notices !== null) {
 
 ### Остальные методы
 
-Свой конфиг и кеш: [ModuleData](#миграции-данные-настройки-и-кеш). translator()->get(path, default, namespace), format(path, parameters, default, namespace), languageCode(): int, defaultLanguageCode(): int, htmlLanguage(): string, languages(): array. Для модульных переводов namespace = ID. Системный ConfigRepository::get(name): array и save(name,data,mode=0640): void не предназначены для перезаписи чужих настроек.
+Свой конфиг и кеш: [Миграции, данные, настройки и кеш](#миграции-данные-настройки-и-кеш). translator()->get(path, default, namespace), format(path, parameters, default, namespace), languageCode(): int, defaultLanguageCode(): int, htmlLanguage(): string, languages(): array. Для модульных переводов namespace = ID. Системный ConfigRepository::get(name): array и save(name,data,mode=0640): void не предназначены для перезаписи чужих настроек.
 
 ## События и планировщик
 
@@ -577,7 +577,7 @@ $ext->schedule(new \App\Core\Scheduler\ScheduledTask(self::ID . '.refresh', 60,
 {% endfor %}
 ```
 
-getInfo(): array возвращает данные модели; вложенная страница — page.account.<id>, при точках в ID используйте attribute(). Для админки standalone: true и {% extends '@system/Admin/Layout.html' %}, page.admin, блоки admin_title и admin_content. Для форм method POST, action через url(path), скрытый input name="_csrf" value="{{ csrf_token }}". [Admin.html](https://github.com/bogdasari4/MyOpenMuWeb/blob/main/App/ModulePackages/myopenmuweb.example/Templates/Admin.html) показывает CRUD и настройки. Для пользовательских строк сохраняйте Twig autoescape, не применяйте raw.
+getInfo(): array возвращает данные модели; вложенная страница — `page.account.<id>`, при точках в ID используйте attribute(). Для админки standalone: true и {% extends '@system/Admin/Layout.html' %}, page.admin, блоки admin_title и admin_content. Для форм method POST, action через url(path), скрытый input name="_csrf" value="{{ csrf_token }}". [Admin.html](https://github.com/bogdasari4/MyOpenMuWeb/blob/main/App/ModulePackages/myopenmuweb.example/Templates/Admin.html) показывает CRUD и настройки. Для пользовательских строк сохраняйте Twig autoescape, не применяйте raw.
 
 ### translations(int $languageCode, array $messages): void
 
@@ -593,7 +593,7 @@ $label = $context->translator()->get('title', 'Notices', self::ID);
 
 ### assets(): void
 
-Регистрирует каталог Assets под ID модуля. Структура Assets/Css/example.css и Assets/Js/example.js. Namespace и относительный путь передаются в asset(); Core отдаёт допустимые типы через /assets/<namespace>/<path>. Пример:
+Регистрирует каталог Assets под ID модуля. Структура Assets/Css/example.css и Assets/Js/example.js. Namespace и относительный путь передаются в asset(); Core отдаёт допустимые типы через `/assets/<namespace>/<path>`. Пример:
 
 ```twig
 <link rel="stylesheet" href="{{ asset('myopenmuweb.example','Css/example.css') }}">
@@ -618,7 +618,7 @@ PublicPage вызывает зарегистрированный поставщ�
 
 #### Боковая панель общей темы
 
-Регистрация не вставляет блок в layout сама. В Core BodyViewModel читает включённые блоки из App/Config/blocks.json, стандартная тема ищет Body_<key>.html. Чтобы подключить блок глобально, используйте отдельную копию темы, добавьте ключ myopenmuweb.example.summary с enabled:true в конфиг блоков и Body_myopenmuweb.example.summary.html в тему; либо предусмотрите явный include в своём layout. Посмотрите на текущий Body.html и передачу template.body.main.block. Перед отключением удалите/отключите такой ключ — не оставляйте enabled для незарегистрированного поставщика. Сам пример не меняет системные настройки и тему; работает через собственную страницу.
+Регистрация не вставляет блок в layout сама. В Core BodyViewModel читает включённые блоки из App/Config/blocks.json, стандартная тема ищет `Body_<key>.html`. Чтобы подключить блок глобально, используйте отдельную копию темы, добавьте ключ myopenmuweb.example.summary с enabled:true в конфиг блоков и Body_myopenmuweb.example.summary.html в тему; либо предусмотрите явный include в своём layout. Посмотрите на текущий Body.html и передачу template.body.main.block. Перед отключением удалите/отключите такой ключ — не оставляйте enabled для незарегистрированного поставщика. Сам пример не меняет системные настройки и тему; работает через собственную страницу.
 
 #### Верхнее меню
 
