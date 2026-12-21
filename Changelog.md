@@ -1,5 +1,9 @@
 # История изменений
 
+## 2026-12-21 — Руководство разработчика Module API 3
+
+[Коммит 0f54368](https://github.com/bogdasari4/MyOpenMuWeb/commit/0f543680d00465f865a5b6c0f1c65d5d90a48f7d). Добавлены два учебных пакета и семь статей: полный пример, жизненный цикл, маршруты/меню/API, данные, сервисы, события, UI. Проверено 12 PHP-файлов, оба ZIP, изолированная регистрация реального ядра, optionalService, четыре Twig-шаблона и rollback. Живая БД и HTTP CRUD ещё не проверены. Core и стандартная тема не изменены. [Разработка модулей](https://github.com/bogdasari4/MyOpenMuWeb/wiki/Modules).
+
 ## 2026-12-21 — Документация и лицензия
 
 Коммит: [319c99c](https://github.com/bogdasari4/MyOpenMuWeb/commit/319c99c9ffe50235a968680510b995642d5b15a4).
