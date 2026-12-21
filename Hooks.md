@@ -1,5 +1,7 @@
 # Хуки и API расширений
 
+Практический справочник: [полный модуль](https://github.com/bogdasari4/MyOpenMuWeb/wiki/ModuleExample), [маршруты](https://github.com/bogdasari4/MyOpenMuWeb/wiki/ModuleRoutes), [события и задачи](https://github.com/bogdasari4/MyOpenMuWeb/wiki/ModuleEvents), [данные и настройки](https://github.com/bogdasari4/MyOpenMuWeb/wiki/ModuleData), [сервисы](https://github.com/bogdasari4/MyOpenMuWeb/wiki/ModuleServices), [UI](https://github.com/bogdasari4/MyOpenMuWeb/wiki/ModuleUI).
+
 В CORE-R1 есть два разных типа хуков: регистрация возможностей через `ModuleContext::extensions()` и подписка на события через `listen()`. Не путайте их с произвольными игровыми событиями: ядро не публикует отдельные события Reset/Teleport/Wallet.
 
 ## 11 точек регистрации
