@@ -1,4 +1,21 @@
-# Создание первого модуля
+# Разработка модулей
+
+## Руководство разработчика Module API 3
+
+Начните с минимального примера ниже или с готового [демонстрационного модуля](https://github.com/bogdasari4/MyOpenMuWeb/wiki/ModuleExample), который объединяет все 11 точек регистрации, пять событий, миграцию и межмодульное взаимодействие.
+
+| Раздел | Содержание |
+| --- | --- |
+| [Полный пример](https://github.com/bogdasari4/MyOpenMuWeb/wiki/ModuleExample) | Два пакета, структура, установка, файлы и проверки |
+| [Манифест и жизненный цикл](https://github.com/bogdasari4/MyOpenMuWeb/wiki/ModuleLifecycle) | ZIP, SemVer, зависимости, install/enable/update/disable/uninstall |
+| [Маршруты, меню и API](https://github.com/bogdasari4/MyOpenMuWeb/wiki/ModuleRoutes) | PAGE, ACTION, личный кабинет, админ, POST, HTTP |
+| [Данные, настройки и кеш](https://github.com/bogdasari4/MyOpenMuWeb/wiki/ModuleData) | SQL, миграции, CRUD, config, cache |
+| [Сервисы ядра](https://github.com/bogdasari4/MyOpenMuWeb/wiki/ModuleServices) | Полный ModuleContext, игровые сервисы, provide/optionalService |
+| [События и задачи](https://github.com/bogdasari4/MyOpenMuWeb/wiki/ModuleEvents) | Все пять событий, приоритеты, scheduler |
+| [Twig, блоки, ресурсы, переводы](https://github.com/bogdasari4/MyOpenMuWeb/wiki/ModuleUI) | Модель, темы, assets, translations, sidebar |
+| [Справочник хуков](https://github.com/bogdasari4/MyOpenMuWeb/wiki/Hooks) | Сигнатуры всех регистраций |
+
+## Минимальный пример
 
 API модулей **3**. Ниже пример `example.welcome`: отдельная страница и перевод без изменений ядра.
 
