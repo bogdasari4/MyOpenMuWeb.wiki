@@ -9,7 +9,14 @@
 **Разработка**
 
 - [Архитектура](/bogdasari4/MyOpenMuWeb/wiki/Architecture)
-- [Первый модуль](/bogdasari4/MyOpenMuWeb/wiki/Modules)
+- [Разработка модулей](/bogdasari4/MyOpenMuWeb/wiki/Modules)
+  - [Полный пример](/bogdasari4/MyOpenMuWeb/wiki/ModuleExample)
+  - [Манифест и жизненный цикл](/bogdasari4/MyOpenMuWeb/wiki/ModuleLifecycle)
+  - [Маршруты, меню, API](/bogdasari4/MyOpenMuWeb/wiki/ModuleRoutes)
+  - [Данные, настройки, кеш](/bogdasari4/MyOpenMuWeb/wiki/ModuleData)
+  - [Сервисы ядра](/bogdasari4/MyOpenMuWeb/wiki/ModuleServices)
+  - [События и задачи](/bogdasari4/MyOpenMuWeb/wiki/ModuleEvents)
+  - [Twig, блоки, ресурсы](/bogdasari4/MyOpenMuWeb/wiki/ModuleUI)
 - [Хуки и API](/bogdasari4/MyOpenMuWeb/wiki/Hooks)
 - [Шаблоны и локализация](/bogdasari4/MyOpenMuWeb/wiki/Templates)
 - [Wallet](/bogdasari4/MyOpenMuWeb/wiki/Wallet)
