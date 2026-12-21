@@ -33,4 +33,4 @@ index.php → Kernel → ApplicationContext
 
 Регистрируемые владельцем маршруты, меню, API, шаблоны, блоки, конфиги, переводы, assets, слушатели, задачи и сервисы снимаются при rollback. Дубли имён/путей вызывают ошибку. Не патчите Core ради добавления обычной страницы: создайте модуль. `register()` выполняется при boot, а не только при установке; миграции и действия активации выносите из повторяющегося boot.
 
-Подробности: [Modules](Modules), [Hooks](Hooks), [Templates](Templates). Реализация: `App/Core/Kernel.php`, `ApplicationContext.php`, `Database/Database.php`, `Module/ModuleRuntime.php`.
+Подробности: [Modules](Modules), [Hooks](https://github.com/bogdasari4/MyOpenMuWeb/wiki/Modules#точки-расширения), [Templates](Templates). Реализация: `App/Core/Kernel.php`, `ApplicationContext.php`, `Database/Database.php`, `Module/ModuleRuntime.php`.
