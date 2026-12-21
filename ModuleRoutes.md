@@ -4,7 +4,7 @@
 
 ## route(Route $route): void
 
-Регистрирует web-маршрут. Конструктор Route: name, methods, pattern, type, handler, pageName, subPageName, subPageHandler, templateName, templateNamespace, standalone. Последние семь — опциональные (для PAGE модель и шаблон обязательны при рендеринге). Имя принадлежит модулю, методы GET/HEAD/POST, ACTION только POST. Pattern допускает параметры {name}.
+Регистрирует web-маршрут. Конструктор Route: name, methods, pattern, type, handler, pageName, subPageName, subPageHandler, templateName, templateNamespace, standalone. Последние шесть — опциональные (для PAGE модель и шаблон обязательны при рендеринге). Имя принадлежит модулю, методы GET/HEAD/POST, ACTION только POST. Pattern допускает параметры {name}.
 
 ```php
 $ext->route(new Route(self::ID . '.public', ['GET', 'HEAD'], '/example', Route::PAGE,
